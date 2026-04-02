@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLAMES 2026 | The Obsidian Pulse</title>
+    
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700;900&family=Inter:wght@400;600&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ffb693",
+                        "primary-container": "#ff6b00",
+                        "secondary": "#ffb783",
+                        "secondary-container": "#d97722",
+                        "tertiary": "#9ccaff",
+                        "tertiary-container": "#059eff",
+                        "background": "#050505",
+                        "surface": "#111111",
+                        "surface-low": "#1c1b1b",
+                        "surface-highest": "#353434",
+                        "on-surface": "#e5e2e1",
+                    },
+                    fontFamily: {
+                        "headline": ["Epilogue", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Lenis (Smooth Scroll) -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-white antialiased overflow-x-hidden">
+    
+    <!-- Global Effects -->
+    <div class="film-grain"></div>
+    <div class="vignette"></div>
+    <div id="particles-js" class="fixed inset-0 pointer-events-none z-[1]"></div>
+    
+    <!-- Progress Scrubber -->
+    <div class="scrubber">
+        <div class="scrubber-bar"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 w-full z-[100] px-8 py-6 transition-all duration-500" id="main-nav">
+        <div class="max-w-screen-2xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-black font-headline tracking-tighter uppercase text-primary-container logo-glitch" data-text="FLAMES 2026">
+                FLAMES 2026
+            </div>
+            
+            <div class="hidden md:flex items-center gap-12 font-mono text-[10px] tracking-[0.2em] uppercase font-bold">
+                <a href="#hero" class="nav-link text-white/60 hover:text-white transition-colors">Portal</a>
+                <a href="#transformation" class="nav-link text-white/60 hover:text-white transition-colors">Evolution</a>
+                <a href="#methodology" class="nav-link text-white/60 hover:text-white transition-colors">System</a>
+                <a href="#arsenal" class="nav-link text-white/60 hover:text-white transition-colors">Arsenal</a>
+                <button id="nav-enroll-btn" class="bg-primary-container px-6 py-2 rounded-sm text-black text-[9px] tracking-[0.3em] font-black hover:scale-105 transition-all cursor-pointer">ENROLL_NOW</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container (for Lenis) -->
+    <main data-scroll-container>
+        
+        <!-- Section 1: The Portal & Hero -->
+        <section id="hero" class="relative min-h-screen flex flex-col justify-center items-center overflow-hidden py-32 px-8">
+            <div class="parallax-bg layer-1" data-speed="0.1"></div>
+            <div class="parallax-bg layer-2" data-speed="0.2"></div>
+            <div class="parallax-bg layer-3" data-speed="0.3"></div>
+            
+            <div class="relative z-10 text-center max-w-5xl mx-auto space-y-12 pb-40">
+                <div class="hero-reveal hero-label font-label text-primary-container tracking-[0.6em] text-[10px] font-bold uppercase">
+                    // THE FLAMES // 2026 EDITION
+                </div>
+                
+                <h1 class="hero-reveal hero-title text-5xl md:text-7xl lg:text-8xl font-black font-headline tracking-tighter leading-[0.85] uppercase">
+                    Best Roadmap <br/>
+                    <span class="text-transparent stroke-text italic-text">for Your</span> <br/>
+                    Engineering Experience
+                </h1>
+                
+                <p class="hero-reveal hero-desc max-w-2xl mx-auto text-zinc-400 text-lg md:text-xl font-body leading-relaxed">
+                    Break the box-model. Master the kinetic architecture of future-proof systems through our immersive cohort-based curriculum.
+                </p>
+                
+                <div class="hero-reveal hero-btns flex flex-col sm:flex-row items-center justify-center gap-6">
+                    <button id="hero-join-btn" class="w-full sm:w-auto btn-primary px-12 py-5 font-label font-bold text-sm tracking-[0.2em] uppercase cursor-pointer">
+                        JOIN COHORT
+                    </button>
+                    <button class="w-full sm:w-auto btn-secondary px-12 py-5 font-label font-bold text-sm tracking-[0.2em] flex items-center justify-center group uppercase">
+                        DOWNLOAD CURRICULUM
+                        <span class="material-symbols-outlined ml-3 group-hover:translate-y-1 transition-transform">download</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-0 w-full py-10 border-t border-white/5 bg-black/50 backdrop-blur-sm">
+                <div class="marquee-track flex whitespace-nowrap mask-gradient">
+                    <div class="marquee-content flex gap-20 items-center">
+                        <span class="font-headline font-black text-2xl tracking-tighter text-white/10 uppercase py-6 pr-20">Space_X</span>
+                        <span class="font-headline font-black text-2xl tracking-tighter text-white/10 uppercase py-6 pr-20">Neuralink</span>
+                        <span class="font-headline font-black text-2xl tracking-tighter text-white/10 uppercase py-6 pr-20">Boston_Dynamics</span>
+                        <span class="font-headline font-black text-2xl tracking-tighter text-white/10 uppercase py-6 pr-20">Open_AI</span>
+                        <span class="font-headline font-black text-2xl tracking-tighter text-white/10 uppercase py-6 pr-20">Tesla_Eng</span>
+                    </div>
+                    <!-- Duplicate for infinite scroll -->
+                    <div class="marquee-content flex gap-20 items-center">
+                        <span class="font-headline font-black text-2xl tracking-tighter text-white/10 uppercase py-6 pr-20">Space_X</span>
+                        <span class="font-headline font-black text-2xl tracking-tighter text-white/10 uppercase py-6 pr-20">Neuralink</span>
+                        <span class="font-headline font-black text-2xl tracking-tighter text-white/10 uppercase py-6 pr-20">Boston_Dynamics</span>
+                        <span class="font-headline font-black text-2xl tracking-tighter text-white/10 uppercase py-6 pr-20">Open_AI</span>
+                        <span class="font-headline font-black text-2xl tracking-tighter text-white/10 uppercase py-6 pr-20">Tesla_Eng</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The Transformation (B/A Reveal) -->
+        <section id="transformation" class="relative min-h-[100vh] md:min-h-[150vh] bg-surface-lowest overflow-visible">
+            <div class="sticky top-0 h-screen w-full flex overflow-hidden">
+                <!-- Left Panel: Legacy -->
+                <div class="absolute inset-0 w-full h-full clip-diagonal-left bg-zinc-900/60 flex items-center transform-gpu" id="legacy-panel">
+                    <div class="px-6 md:pl-32 max-w-2xl transform-panel-inner">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-zinc-800 border border-zinc-700 mb-8">
+                            <span class="w-2 h-2 bg-zinc-400 rounded-full"></span>
+                            <span class="font-mono text-[10px] tracking-[0.2em] text-zinc-300 uppercase">ARCHIVE_MODE // LEGACY_STACK</span>
+                        </div>
+                        <h2 class="font-headline text-4xl md:text-6xl font-black tracking-tighter mb-4 text-zinc-200 uppercase">Confused<br/>Learning Path</h2>
+                        <p class="font-label text-zinc-400 text-lg mb-12 tracking-wide uppercase">Watching tutorials. Not building anything.</p>
+                        <div class="space-y-8 font-mono text-[10px] text-zinc-400 uppercase tracking-widest leading-loose">
+                            <div>// Random YouTube learning</div>
+                            <div>// No real project experience</div>
+                            <div>// No clear roadmap</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Evolution -->
+                <div class="absolute inset-0 w-full h-full clip-diagonal-right bg-background flex items-center justify-end transform-gpu" id="evolution-panel">
+                    <div class="absolute inset-0 scanline opacity-[0.05]"></div>
+                    <div class="px-6 md:pr-32 max-w-2xl text-left md:text-right z-10 transform-panel-inner">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/30 mb-8 md:ml-auto">
+                            <span class="w-2 h-2 bg-primary rounded-full animate-ping"></span>
+                            <span class="font-mono text-[10px] tracking-[0.2em] text-primary uppercase">ACTIVE_CORE // EVOLUTION_V4</span>
+                        </div>
+                        <h2 class="font-headline text-4xl md:text-6xl font-black tracking-tighter mb-4 text-white uppercase text-glow">FLAMES Transformation</h2>
+                        <p class="font-label text-orange-400 text-lg mb-12 tracking-widest uppercase font-bold">From beginner → builder → developer</p>
+                        
+                        <div class="grid grid-cols-1 gap-12">
+                            <div class="flex flex-col items-end">
+                                <span class="font-mono text-[10px] tracking-[0.4em] text-zinc-300 mb-4 uppercase font-bold">Projects Built</span>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="font-headline text-5xl font-black tracking-tighter text-white">5</span>
+                                    <span class="font-headline text-2xl font-bold text-primary">+</span>
+                                </div>
+                                <div class="w-64 stat-bar-bg mt-4">
+                                    <div class="stat-bar-fill" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span class="font-mono text-[10px] tracking-[0.4em] text-zinc-300 mb-4 uppercase font-bold">Skills Gained</span>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="font-headline text-5xl font-black tracking-tighter text-white">10</span>
+                                    <span class="font-headline text-2xl font-bold text-primary">+</span>
+                                </div>
+                                <div class="w-64 stat-bar-bg mt-4">
+                                    <div class="stat-bar-fill" style="width: 98%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Central Split Line -->
+                <div class="absolute inset-0 pointer-events-none flex items-center justify-center z-20" id="split-line">
+                    <div class="w-[2px] h-[150%] bg-primary/40 rotate-[22deg] blur-sm"></div>
+                    <div class="w-[1px] h-[150%] bg-white/20 rotate-[22deg]"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Section 2.5: The Angaar System - Methodology (Pinning Scroll) -->
+        <section id="methodology" class="relative min-h-screen flex flex-col md:flex-row bg-background">
+            <!-- Pinned Left Side -->
+            <aside class="relative h-screen w-full md:w-1/2 flex flex-col items-start justify-center px-12 md:px-24 bg-surface z-10 border-r border-white/5">
+                <div class="space-y-6 max-w-lg">
+                    <span class="font-mono text-primary uppercase tracking-[0.3em] text-[10px]">Section_04 // THE ANGAAR SYSTEM</span>
+                    <h2 class="text-5xl md:text-7xl font-black font-headline tracking-tighter leading-none text-white uppercase">
+                        KINETIC<br/><span class="text-primary italic-text">IGNITION</span>
+                    </h2>
+                    <p class="text-zinc-400 font-body text-lg max-w-md leading-relaxed">
+                        Traditional learning is slow.<br/>
+                        FLAMES is built for action.<br/><br/>
+                        You don’t just watch — you build, ship, and improve every day.
+                    </p>
+                    <div class="pt-12">
+                        <div class="relative w-20 h-20 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-primary/20 blur-2xl rounded-full"></div>
+                            <span class="material-symbols-outlined text-5xl text-primary animate-pulse">local_fire_department</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            <!-- Scrolling Right Side -->
+            <div class="w-full md:w-1/2 px-8 py-12 md:py-24 flex flex-col justify-start" id="methodology-scroll">
+                <div class="space-y-32">
+                    <!-- Methodology Card 01 -->
+                    <div class="method-card group relative bg-surface-highest/10 p-10 rounded-xl overflow-hidden border-l-4 border-primary transition-all hover:bg-surface-highest/20">
+                        <span class="font-mono text-zinc-900 text-6xl font-black absolute top-4 right-8 opacity-40">01</span>
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-primary mb-6 block text-4xl">bolt</span>
+                            <h3 class="text-3xl font-headline font-bold text-white mb-4 uppercase tracking-tight">PROJECT BASED LEARNING</h3>
+                            <p class="text-zinc-400 leading-relaxed font-body">
+                                From day one, you start building real projects.<br/>
+                                No boring lectures. Just hands-on work that actually matters.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Methodology Card 02 -->
+                    <div class="method-card group relative bg-surface-highest/10 p-10 rounded-xl overflow-hidden border-l-4 border-primary transition-all hover:bg-surface-highest/20">
+                        <span class="font-mono text-zinc-900 text-6xl font-black absolute top-4 right-8 opacity-40">02</span>
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-primary mb-6 block text-4xl">psychology</span>
+                            <h3 class="text-3xl font-headline font-bold text-white mb-4 uppercase tracking-tight">1:1 MENTORSHIP</h3>
+                            <p class="text-zinc-400 leading-relaxed font-body">
+                                Get direct guidance from experienced developers.<br/>
+                                Stuck? You get help fast — no confusion, no delay.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Methodology Card 03 -->
+                    <div class="method-card group relative bg-surface-highest/10 p-10 rounded-xl overflow-hidden border-l-4 border-primary transition-all hover:bg-surface-highest/20">
+                        <span class="font-mono text-zinc-900 text-6xl font-black absolute top-4 right-8 opacity-40">03</span>
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-primary mb-6 block text-4xl">speed</span>
+                            <h3 class="text-3xl font-headline font-bold text-white mb-4 uppercase tracking-tight">VELOCITY SPRINTS</h3>
+                            <p class="text-zinc-400 leading-relaxed font-body">
+                                Work in focused sprints with real deadlines.<br/>
+                                Build faster, think sharper, and improve every week.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Methodology Card 04 -->
+                    <div class="method-card group relative bg-surface-highest/10 p-10 rounded-xl overflow-hidden border-l-4 border-primary transition-all hover:bg-surface-highest/20">
+                        <span class="font-mono text-zinc-900 text-6xl font-black absolute top-4 right-8 opacity-40">04</span>
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-primary mb-6 block text-4xl">rocket_launch</span>
+                            <h3 class="text-3xl font-headline font-bold text-white mb-4 uppercase tracking-tight">REAL WORLD PROJECTS</h3>
+                            <p class="text-zinc-400 leading-relaxed font-body">
+                                Build projects you can actually showcase.<br/>
+                                Portfolio-ready work that helps you stand out in interviews.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section 3: The Arsenal (Bento Evolution) -->
+        <section id="arsenal" class="relative py-12 px-8 bg-background">
+            <div class="max-w-screen-2xl mx-auto">
+                <header class="mb-24 text-center">
+                    <div class="inline-block px-3 py-1 bg-surface-highest border-l-2 border-primary-container mb-6">
+                        <span class="font-mono text-[10px] tracking-[0.2em] text-primary-container uppercase">System Node: Projects_04</span>
+                    </div>
+                    <h2 class="text-4xl md:text-6xl font-black font-headline tracking-tighter leading-none mb-4 uppercase">
+                        Choose Your Track
+                    </h2>
+                    <p class="text-zinc-500 font-body text-xl max-w-2xl mx-auto leading-relaxed">
+                        Pick a path and start building real projects. No confusion — just clear, practical learning.
+                    </p>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 auto-rows-[300px] gap-6" id="bento-grid">
+                    <!-- Track 1: Full Stack Architect (Big) -->
+                    <div class="bento-card md:col-span-3 lg:col-span-4 bg-surface-low p-6 md:p-12 relative overflow-hidden group cursor-pointer" onclick="window.location.href='course.html?id=fullstack'">
+                        <div class="absolute top-0 right-0 p-10 text-primary-container opacity-5 font-headline text-[150px] pointer-events-none group-hover:scale-110 transition-transform">01</div>
+                        <div class="relative z-10 h-full flex flex-col justify-between">
+                            <div>
+                                <span class="font-mono text-xs tracking-widest text-primary-container mb-2 block uppercase font-bold">Comprehensive Mastery</span>
+                                <h3 class="text-3xl sm:text-4xl md:text-5xl font-black font-headline uppercase leading-tight mb-4">FULL STACK DEVELOPMENT</h3>
+                                <p class="text-zinc-400 max-w-sm font-body">Build complete web applications from scratch. Learn frontend, backend, and how everything connects.</p>
+                            </div>
+                            <button class="w-fit flex items-center gap-4 font-mono text-[10px] tracking-widest uppercase hover:text-primary transition-colors group">
+                                <span class="material-symbols-outlined text-primary-container group-hover:rotate-45 transition-transform">arrow_forward</span>
+                                Explore Track →
+                            </button>
+                        </div>
+                        <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-primary-container to-transparent opacity-30"></div>
+                    </div>
+
+                    <!-- Track 2: Frontend Elite (Tall) -->
+                    <div class="bento-card md:col-span-1 lg:col-span-2 md:row-span-2 bg-surface-highest border border-white/5 p-6 md:p-12 flex flex-col justify-between group overflow-hidden cursor-pointer" onclick="window.location.href='course.html?id=frontend'">
+                        <div class="absolute inset-0 opacity-10 group-hover:opacity-30 transition-opacity">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNT77LwQer-2iWpbmgGGFRFY8TSCo18GQUVcEV5rDv3sifgBIIXcVkOatT57om4NjmjJkNgAfxk0hFSBBHoGzwDpHkq0Evpy3LGDGcJ4bcoAw_bj3nKMPb2_yucV0yJ2vzRkQDrHvMDDM5ud5KnWGBHlkdQ5Zw6Bl4FPAm7kPUi59HMcXSE2pNOnjcvpwZXnuIeTO9Lu7kXtUBOWhJxEWzUat2cYMgCkSE1E5pxeXvK2NBbHaFSDxRdz2FlskfPpoeUGZzM7i8cFM" class="w-full h-full object-cover grayscale">
+                        </div>
+                        <div class="relative z-10">
+                            <span class="font-mono text-xs tracking-widest text-primary mb-2 block uppercase">Modern UI</span>
+                            <h3 class="text-3xl sm:text-4xl md:text-5xl font-black font-headline uppercase">FRONTEND DEVELOPMENT</h3>
+                        </div>
+                        <div class="relative z-10">
+                            <p class="text-sm text-zinc-400 mb-8 leading-relaxed">Create modern, responsive user interfaces. Design fast, clean, and interactive web experiences.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-mono text-[10px] text-primary-container">LEVEL_99_CSS</span>
+                                <span class="material-symbols-outlined text-xl text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">north_east</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Track 3: AI & Automation -->
+                    <div class="bento-card md:col-span-2 lg:col-span-2 bg-surface-low p-10 group hover:bg-surface-highest transition-colors cursor-pointer" onclick="window.location.href='course.html?id=ai-automation'">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="material-symbols-outlined text-primary-container text-4xl">smart_toy</span>
+                            <span class="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">Automation</span>
+                        </div>
+                        <h3 class="text-2xl font-bold font-headline uppercase mb-4">AI & AUTOMATION</h3>
+                        <p class="text-[10px] text-zinc-500 font-mono tracking-widest leading-relaxed uppercase">Build smart tools using Python and AI. Create chatbots, automation scripts, and real-world projects.</p>
+                    </div>
+
+                    <!-- Track 4: Data & Backend -->
+                    <div class="bento-card md:col-span-2 lg:col-span-2 bg-black border border-white/5 p-10 group flex flex-col justify-between hover:border-primary-container/30 transition-colors cursor-pointer" onclick="window.location.href='course.html?id=data-backend'">
+                        <div class="h-1 w-16 bg-primary-container mb-4"></div>
+                        <h3 class="text-2xl font-bold font-headline uppercase mb-2">DATA & BACKEND</h3>
+                        <p class="text-sm text-zinc-500">Work with APIs, databases, and real systems. Learn how applications handle users, data, and scale.</p>
+                        <div class="flex h-10 items-end gap-1">
+                            <div class="w-2 bg-primary-container h-1/2"></div>
+                            <div class="w-2 bg-primary-container h-full animate-pulse"></div>
+                            <div class="w-2 bg-primary-container h-2/3"></div>
+                            <div class="w-2 bg-primary-container h-1/3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Track Calibration -->
+                    <div class="bento-card md:col-span-2 lg:col-span-6 bg-gradient-to-br from-primary-container/20 to-secondary-container/5 p-12 flex flex-col md:flex-row justify-between items-center group relative overflow-hidden border border-white/5 cursor-pointer" onclick="window.location.href='checkout.html?id=python-core'">
+                        <div class="relative z-10 max-w-xl text-center md:text-left mb-8 md:mb-0">
+                            <h2 class="text-3xl font-black font-headline uppercase tracking-tighter text-white mb-3">Build with Python</h2>
+                            <p class="text-zinc-400 text-sm font-medium">From basics to real applications — start coding with Python today.</p>
+                        </div>
+                        <button class="relative z-10 btn-primary px-10 py-4 flex items-center gap-4 uppercase font-label font-bold text-xs tracking-widest bg-primary-container text-black">
+                            Start Now →
+                            <span class="material-symbols-outlined text-lg">terminal</span>
+                        </button>
+                        <div class="absolute inset-0 bg-primary-container/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2.6: Testimonials (Obsidian Archive) -->
+        <section id="testimonials" class="py-32 px-8 bg-background relative overflow-hidden border-y border-white/5">
+            <div class="max-w-screen-2xl mx-auto flex flex-col items-center">
+                <div class="text-center mb-24">
+                    <span class="font-mono text-primary uppercase tracking-[0.2em] text-[10px]">Testimonials // Voices from the void</span>
+                    <h2 class="text-4xl md:text-6xl font-headline font-black mt-4 uppercase tracking-tighter text-white">THE OBSIDIAN ARCHIVE</h2>
+                </div>
+                
+                <div class="relative w-full max-w-2xl aspect-[3/4] md:aspect-[16/10] perspective-1000" id="testimonial-container">
+                    <!-- Cards are managed by JS for rotation -->
+                    <!-- Card 1 (Front) -->
+                    <div class="testimonial-card absolute inset-0 bg-surface rounded-xl shadow-2xl border border-primary/30 flex flex-col justify-between p-6 md:p-12 z-30" data-index="0">
+                        <div class="absolute top-8 right-8 text-primary/20">
+                            <span class="material-symbols-outlined text-6xl">format_quote</span>
+                        </div>
+                        <p class="text-lg md:text-3xl font-headline leading-tight text-white font-bold italic-text">"Most bootcamps teach you how to code. FLAMES teaches you how to think like the architect who builds the language."</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-full bg-zinc-800 border-2 border-primary overflow-hidden">
+                                     <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr33Kk9pquW73iTdMhjxklq611GlMCA-eTjoEULesjnUoa1eH9NOe7HToHsQnR5lvR5pWyLKmxbrjO4gqir7oQWCHG7M4YQW9lSL_142asMYP53NpH9nsvoiayKYHY-Mud8Dfe_HBuAGbxJqkLh0qRG0xw7_oN5_mZEZj7ffKRKZw-vGafeGwPAsVxFU59wBA8UWvAWfFsYV2860rDgfblrx7xUeohjKPm761JJZIq7eMBBaum6jQRKLmeB5rimvbmyEIrY5bWX7s" class="w-full h-full object-cover grayscale">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white uppercase tracking-tight text-sm">Alex Chen</h4>
+                                    <p class="text-[8px] text-primary font-mono tracking-widest">LEAD DEVELOPER @ QUANTUM</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-1 text-primary">
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 (Middle) -->
+                    <div class="testimonial-card absolute inset-0 bg-[#0E0E0E] rounded-xl shadow-2xl border border-white/5 flex flex-col justify-between p-6 md:p-12 z-20" data-index="1">
+                         <div class="absolute top-8 right-8 text-primary/10">
+                            <span class="material-symbols-outlined text-6xl">format_quote</span>
+                        </div>
+                        <p class="text-lg md:text-3xl font-headline leading-tight text-zinc-300 font-bold italic-text">"The focus on high-fidelity architecture was the game-changer. My understanding of systems infrastructure was vague; now it is absolute."</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-full bg-zinc-800 border overflow-hidden">
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_pfXxYaBIYSCsk1Ix0J21GM4lrxHswa6nDmPo5Y7ekBSfcyhSYSEQCRjythy0TtYZ4TLuDoxhHXzKIjJB2DOD4qIMqdNQRgir0sI1sifsUt6O1T_AspWE0i-Nht_pPyb7JHiirglxtwIKzTQ5Be5n9di1VpbD7LbSWZAKfxQDetQiNiG4KS8ieqxCVZzBDVszHdYEFlHYg3Lr2qkkKMTlWY_UaypzmsYRxlJiMQCDJMNLuXPen8HTFSXHfTZ1uCeX1h8ykqaEFj8" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white uppercase tracking-tight text-sm">MARCUS V.</h4>
+                                    <p class="text-[8px] text-primary font-mono tracking-widest uppercase font-bold">Systems Designer @ Orbit</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-1 text-primary">
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 (Back) -->
+                    <div class="testimonial-card absolute inset-0 bg-black rounded-xl shadow-2xl border border-white/5 flex flex-col justify-between p-6 md:p-12 z-10" data-index="2">
+                         <div class="absolute top-8 right-8 text-primary/5">
+                            <span class="material-symbols-outlined text-6xl">format_quote</span>
+                        </div>
+                        <p class="text-lg md:text-3xl font-headline leading-tight text-zinc-600 font-bold italic-text italic-text">"If you want to be a developer, go to any bootcamp. If you want to be an engineer, here is where you start. The intensity here is unmatched."</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-full bg-zinc-800 border overflow-hidden">
+                                     <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrp8fXxYaBIYSCsk1Ix0J21GM4lrxHswa6nDmPo5Y7ekBSfcyhSYSEQCRjythy0TtYZ4TLuDoxhHXzKIjJB2DOD4qIMqdNQRgir0sI1sifsUt6O1T_AspWE0i-Nht_pPyb7JHiirglxtwIKzTQ5Be5n9di1VpbD7LbSWZAKfxQDetQiNiG4KS8ieqxCVZzBDVszHdYEFlHYg3Lr2qkkKMTlWY_UaypzmsYRxlJiMQCDJMNLuXPen8HTFSXHfTZ1uCeX1h8ykqaEFj8" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white uppercase tracking-tight text-sm">SARAH L.</h4>
+                                    <p class="text-[8px] text-primary font-mono tracking-widest uppercase font-bold">FE Engineer @ Vercel</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-1 text-primary">
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Arrows -->
+                <div class="flex items-center gap-6 mt-16">
+                    <button id="prev-testimonial" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors group">
+                        <span class="material-symbols-outlined text-white/50 group-hover:text-white transition-colors">arrow_back</span>
+                    </button>
+                    <button id="next-testimonial" class="w-12 h-12 rounded-full bg-primary flex items-center justify-center hover:scale-110 active:scale-95 transition-all">
+                        <span class="material-symbols-outlined text-black font-bold">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2.7: Final CTA (Ignition) -->
+        <section id="ignition" class="relative py-20 md:py-40 flex flex-col items-center justify-center overflow-hidden bg-black">
+            <!-- Animated Background -->
+            <div class="absolute inset-0 z-0">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-radial-gradient from-primary/10 to-transparent blur-[120px] animate-pulse"></div>
+            </div>
+            
+            <div class="relative z-10 text-center space-y-16 px-8">
+                <h2 class="text-4xl sm:text-7xl md:text-9xl font-headline font-black tracking-tighter uppercase leading-none text-white">
+                    JULY 15 <br/> <span class="text-primary tracking-normal">IGNITION</span>
+                </h2>
+
+                <!-- Countdown Timer (Split-Digit Design) -->
+                <div class="grid grid-cols-2 md:flex items-center justify-center gap-6 md:gap-8" id="countdown">
+                    <!-- Days -->
+                    <div class="flex flex-col items-center">
+                        <div class="flex gap-2">
+                             <div class="countdown-digit bg-surface-highest/80 border-b-2 md:border-b-4 border-primary-container w-14 sm:w-16 md:w-24 h-20 sm:h-24 md:h-36 flex items-center justify-center rounded-sm">
+                                <span class="text-2xl sm:text-4xl md:text-7xl font-black text-white" id="days-tens">2</span>
+                             </div>
+                             <div class="countdown-digit bg-surface-highest/80 border-b-2 md:border-b-4 border-primary-container w-14 sm:w-16 md:w-24 h-20 sm:h-24 md:h-36 flex items-center justify-center rounded-sm">
+                                <span class="text-2xl sm:text-4xl md:text-7xl font-black text-white" id="days-ones">4</span>
+                             </div>
+                        </div>
+                        <span class="font-mono text-[8px] md:text-[10px] text-zinc-500 uppercase tracking-widest md:tracking-[0.3em] mt-4 md:mt-6">Days</span>
+                    </div>
+                    <div class="text-2xl md:text-6xl text-zinc-800 pb-8 md:pb-12 hidden md:block">:</div>
+                    <!-- Hours -->
+                    <div class="flex flex-col items-center">
+                        <div class="flex gap-2">
+                             <div class="countdown-digit bg-surface-highest/80 border-b-2 md:border-b-4 border-primary-container w-14 sm:w-16 md:w-24 h-20 sm:h-24 md:h-36 flex items-center justify-center rounded-sm">
+                                <span class="text-2xl sm:text-4xl md:text-7xl font-black text-white" id="hours-tens">1</span>
+                             </div>
+                             <div class="countdown-digit bg-surface-highest/80 border-b-2 md:border-b-4 border-primary-container w-14 sm:w-16 md:w-24 h-20 sm:h-24 md:h-36 flex items-center justify-center rounded-sm">
+                                <span class="text-2xl sm:text-4xl md:text-7xl font-black text-white" id="hours-ones">8</span>
+                             </div>
+                        </div>
+                        <span class="font-mono text-[8px] md:text-[10px] text-zinc-500 uppercase tracking-widest md:tracking-[0.3em] mt-4 md:mt-6">Hours</span>
+                    </div>
+                    <div class="text-2xl md:text-6xl text-zinc-800 pb-8 md:pb-12 hidden md:block">:</div>
+                    <!-- Mins -->
+                    <div class="flex flex-col items-center">
+                        <div class="flex gap-2">
+                             <div class="countdown-digit bg-surface-highest/80 border-b-4 border-primary-container w-14 sm:w-16 md:w-24 h-20 sm:h-24 md:h-36 flex items-center justify-center rounded-sm">
+                                <span class="text-2xl sm:text-4xl md:text-7xl font-black text-white" id="mins-tens">4</span>
+                             </div>
+                             <div class="countdown-digit bg-surface-highest/80 border-b-4 border-primary-container w-14 sm:w-16 md:w-24 h-20 sm:h-24 md:h-36 flex items-center justify-center rounded-sm">
+                                <span class="text-2xl sm:text-4xl md:text-7xl font-black text-white" id="mins-ones">2</span>
+                             </div>
+                        </div>
+                        <span class="font-mono text-[8px] md:text-[10px] text-zinc-500 uppercase tracking-widest md:tracking-[0.3em] mt-4 md:mt-6">Mins</span>
+                    </div>
+                    <div class="text-2xl md:text-6xl text-zinc-800 pb-8 md:pb-12 hidden md:block" id="timer-colon-3">:</div>
+                    <!-- Secs -->
+                    <div class="flex flex-col items-center">
+                        <div class="flex gap-2">
+                             <div class="countdown-digit bg-surface-highest/80 border-b-4 border-primary-container w-14 sm:w-16 md:w-24 h-20 sm:h-24 md:h-36 flex items-center justify-center rounded-sm">
+                                <span class="text-2xl sm:text-4xl md:text-7xl font-black text-white" id="secs-tens">0</span>
+                             </div>
+                             <div class="countdown-digit bg-surface-highest/80 border-b-4 border-primary-container w-14 sm:w-16 md:w-24 h-20 sm:h-24 md:h-36 flex items-center justify-center rounded-sm">
+                                <span class="text-2xl sm:text-4xl md:text-7xl font-black text-white" id="secs-ones">0</span>
+                             </div>
+                        </div>
+                        <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-[0.3em] mt-6">Secs</span>
+                    </div>
+                </div>
+                
+                <div class="pt-8 flex flex-col items-center">
+                    <button id="ignition-join-btn" class="bg-gradient-to-br from-primary-container to-primary px-16 py-6 rounded-sm font-label text-xs font-black tracking-[0.3em] text-black hover:scale-105 transition-all duration-700 shadow-[0_20px_60px_rgba(255,107,0,0.3)] uppercase cursor-pointer">
+                        CLAIM YOUR SPOT
+                    </button>
+                    <p class="mt-12 text-zinc-600 font-mono text-[10px] uppercase tracking-[0.6em] animate-pulse">Only 12 seats remaining for the summer cycle</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Footer -->
+        <footer class="w-full pt-40 pb-12 bg-black border-t border-white/5">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-20 px-12 max-w-screen-2xl mx-auto">
+                <div class="col-span-1 md:col-span-2 space-y-10">
+                    <div class="text-6xl font-black text-white font-headline tracking-tighter">FLAMES</div>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.4em] text-zinc-600 leading-loose max-w-md">
+                        THE ARCHITECTURAL STANDARD FOR THE DIGITAL AVANT-GARDE. BORN IN THE OBSIDIAN VOID. 2026 EDITION.
+                    </p>
+                </div>
+                <div class="space-y-6">
+                    <span class="font-label text-zinc-500 text-[10px] tracking-widest uppercase font-bold">RESOURCES</span>
+                    <div class="flex flex-col gap-4 font-mono text-[10px] tracking-widest uppercase">
+                        <a href="#" class="text-zinc-400 hover:text-primary-container transition-colors underline-offset-8 hover:underline">Intel Manifest</a>
+                        <a href="#" class="text-zinc-400 hover:text-primary-container transition-colors">Privacy Protocol</a>
+                        <a href="#" class="text-zinc-400 hover:text-primary-container transition-colors">Credential Auth</a>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <span class="font-label text-zinc-500 text-[10px] tracking-widest uppercase font-bold">ECOSYSTEM</span>
+                    <div class="flex flex-col gap-4 font-mono text-[10px] tracking-widest uppercase">
+                        <a href="#" class="text-zinc-400 hover:text-primary-container transition-colors underline-offset-8 hover:underline text-primary-container">INSTAGRAM</a>
+                        <a href="#" class="text-zinc-400 hover:text-primary-container transition-colors underline-offset-8 hover:underline">X_PLATFORM</a>
+                        <a href="#" class="text-zinc-400 hover:text-primary-container transition-colors underline-offset-8 hover:underline">DISCORD_OPS</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-40 text-center font-mono text-[8px] tracking-[0.5em] text-zinc-800 uppercase">
+                © 2026 FLAMES. THE OBSIDIAN PULSE. ALL RIGHTS RESERVED. // ENCRYPTED_COMM_LINK_STABLE
+            </div>
+        </footer>
+
+    </main>
+
+
+    <!-- External Script for Ember/Fire Particles -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

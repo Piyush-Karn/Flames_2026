@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Course Details | FLAMES 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700;900&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@300;500;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "background": "#050505",
+                "surface": "#141313",
+                "primary": "#ff6b00",
+                "primary-container": "#ff6b00",
+                "secondary-container": "#d97722",
+                "on-background": "#e5e2e1",
+                "on-primary": "#000000",
+                "surface-container-low": "#1c1b1b",
+                "surface-container-high": "#2a2a2a",
+                "surface-container-highest": "#353434",
+              },
+              fontFamily: {
+                "headline": ["Epilogue"],
+                "body": ["Inter"],
+                "label": ["Space Grotesk"],
+                "mono": ["JetBrains Mono"]
+              }
+            },
+          },
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #e5e2e1; }
+        .glass-panel { backdrop-filter: blur(24px); background: rgba(14, 14, 14, 0.6); }
+        .kinetic-text { letter-spacing: -0.04em; line-height: 0.9; }
+        .orange-glow { filter: drop-shadow(0 0 20px rgba(255, 107, 0, 0.2)); }
+    </style>
+</head>
+<body class="font-body selection:bg-primary-container selection:text-white overflow-x-hidden">
+    <!-- TopAppBar -->
+    <header class="fixed top-0 w-full flex justify-between items-center px-8 py-6 z-50 bg-[#0E0E0E]/60 backdrop-blur-xl bg-gradient-to-b from-black/20 to-transparent">
+        <a href="index.html" class="font-['Epilogue'] font-black text-2xl tracking-tighter text-orange-600">FLAMES_2026</a>
+        <nav class="hidden md:flex gap-10 items-center">
+            <a class="font-label tracking-tighter uppercase text-[10px] text-orange-500 font-bold border-b-2 border-orange-500 pb-1" href="#">Curriculum</a>
+            <a class="font-label tracking-tighter uppercase text-[10px] text-zinc-500 hover:text-zinc-200 transition-colors" href="index.html#arsenal">All Tracks</a>
+            <a class="font-label tracking-tighter uppercase text-[10px] text-zinc-500 hover:text-zinc-200 transition-colors" href="index.html#ignition">Ignition</a>
+        </nav>
+        <button class="font-label tracking-tighter uppercase text-[10px] px-6 py-2 bg-primary-container text-black font-bold scale-95 active:scale-90 duration-200 rounded-sm">LOGIN</button>
+    </header>
+
+    <main class="relative pt-32 pb-60" id="course-content">
+        <!-- Section 1: Hero Section -->
+        <section class="container mx-auto px-6 mb-32 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="relative z-10 animate-fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-orange-500/30 bg-orange-500/5 mb-8">
+                    <span class="material-symbols-outlined text-orange-500 text-sm" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                    <span class="font-label text-xs uppercase tracking-[0.2em] text-orange-500">Flames Certification</span>
+                </div>
+                <h1 class="kinetic-text font-headline font-black text-4xl sm:text-6xl md:text-8xl mb-6 text-on-background uppercase" id="hero-title">
+                    Loading Track...
+                </h1>
+                <p class="font-body text-xl text-zinc-400 mb-10 max-w-xl leading-relaxed" id="hero-subtitle">
+                    Preparing the orientation protocol.
+                </p>
+                <div class="flex flex-wrap gap-6 items-center">
+                    <button id="hero-enroll-btn" class="bg-gradient-to-br from-primary-container to-secondary-container px-10 py-5 text-sm font-headline font-black tracking-widest uppercase text-black shadow-[0_0_40px_rgba(255,107,0,0.3)] hover:scale-105 transition-transform duration-300">
+                        CLAIM YOUR SPOT
+                    </button>
+                    <div class="flex flex-col">
+                        <span class="font-mono text-2xl font-bold text-on-background tracking-tighter" id="duration-protocol">00_DAYS</span>
+                        <span class="font-label text-[10px] uppercase tracking-widest text-zinc-500">Duration Protocol</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute -inset-10 bg-primary-container/20 blur-[120px] rounded-full"></div>
+                <div class="relative aspect-square overflow-hidden rounded-xl border border-white/5 shadow-2xl">
+                    <img class="w-full h-full object-cover grayscale brightness-75 hover:grayscale-0 transition-all duration-700" id="hero-image" src=""/>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Value Prop -->
+        <section class="container mx-auto px-6 mb-40">
+            <div class="max-w-4xl mx-auto text-center mb-20 animate-on-scroll">
+                <h2 class="font-headline text-4xl font-bold uppercase tracking-tighter mb-6">WHY THIS DEPLOYMENT?</h2>
+                <div class="h-1 w-20 bg-primary-container mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8" id="value-props">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- Section 3: Timeline -->
+        <section class="bg-black py-40 mb-40 border-y border-white/5 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,107,0,0.05),transparent_70%)]"></div>
+            <div class="container mx-auto px-6 relative">
+                <h2 class="font-headline text-3xl sm:text-4xl md:text-6xl font-black uppercase tracking-tighter mb-16 md:mb-32 text-center">MISSION DEPLOYMENT</h2>
+                <div class="max-w-5xl mx-auto relative">
+                    <!-- Central Mission Cable -->
+                    <div class="absolute left-1/2 top-0 bottom-0 w-px bg-zinc-900/50 -translate-x-1/2 hidden md:block">
+                        <div id="mission-cable-filler" class="w-full h-0 bg-gradient-to-b from-orange-500/10 via-orange-500 to-orange-500/10 shadow-[0_0_15px_rgba(255,107,0,0.3)]"></div>
+                    </div>
+                    
+                    <div class="space-y-16 md:space-y-40 relative z-10" id="phases-container">
+                        <!-- Injected via JS -->
+                    </div>
+
+                    <!-- Final Objective -->
+                    <div class="relative flex flex-col items-center text-center pt-40 animate-on-scroll-final">
+                        <div class="absolute top-0 w-px h-20 bg-orange-500 hidden md:block shadow-[0_0_15px_rgba(255,107,0,0.5)]"></div>
+                        <div class="mt-8 relative group">
+                            <div class="absolute -inset-4 bg-orange-500/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            <div class="bg-gradient-to-b from-orange-600 to-orange-900 px-12 py-10 border border-orange-500/50 shadow-[0_0_50px_rgba(255,107,0,0.2)]">
+                                <span class="font-mono text-white text-[10px] block mb-4 tracking-[0.4em]" id="final-week">WEEK_06</span>
+                                <h3 class="font-headline text-4xl font-black text-white mb-6 uppercase tracking-tighter" id="final-title">THE FINAL_OBJECTIVE</h3>
+                                <p class="text-white/80 font-body max-w-xl text-lg mb-8 leading-relaxed" id="final-text">Preparing final challenge protocol...</p>
+                                <div class="flex justify-between items-center font-mono text-[10px] text-white/50 tracking-tighter">
+                                    <span>STATUS: ACTIVE_DEPLOYMENT</span>
+                                    <span>AUTH: LVL_05</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Certification & Outcomes -->
+        <section class="container mx-auto px-6 grid lg:grid-cols-2 gap-24 items-center mb-40 animate-on-scroll">
+            <div class="relative order-2 lg:order-1">
+                <!-- Certificate Glass Panel -->
+                <div class="aspect-auto md:aspect-[1.4/1] bg-white/5 backdrop-blur-3xl rounded-xl border border-white/10 p-6 md:p-12 relative overflow-hidden group shadow-[0_0_100px_rgba(255,107,0,0.1)]">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/20 blur-[100px] -mr-32 -mt-32"></div>
+                    <div class="h-full border border-orange-500/20 p-4 md:p-8 flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <div class="font-headline font-black text-2xl text-orange-500">FLAMES // 2026</div>
+                            <div class="font-mono text-[10px] text-zinc-600 text-right uppercase leading-tight">Authenticity Token:<br/>#FLAMES_ARCH_88291</div>
+                        </div>
+                        <div>
+                            <div class="font-label text-[10px] uppercase tracking-[0.3em] text-zinc-500 mb-2">This certifies that</div>
+                            <div class="font-headline text-2xl sm:text-4xl font-bold text-white mb-4">ARJUN_SHARMA</div>
+                            <div class="font-body text-zinc-400 max-w-sm text-sm" id="cert-desc">Has successfully completed the deployment protocol with honors.</div>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <div class="w-16 h-16 bg-gradient-to-br from-primary-container to-secondary-container rounded-full opacity-80 orange-glow"></div>
+                            <div class="font-mono text-[10px] text-orange-500 uppercase tracking-widest">SIGNATURE_AUTHORIZED</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <h2 class="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tighter mb-8 leading-none">RECOGNIZED BY THE ELITE.</h2>
+                <p class="font-body text-xl text-zinc-400 mb-12">Our alumni don't just find jobs; they lead engineering teams at the world's most aggressive technology firms.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10">
+                    <div class="border-l-2 border-zinc-800 pl-6">
+                        <div class="font-mono text-3xl font-bold text-white mb-1">94%</div>
+                        <div class="font-label text-[10px] uppercase tracking-widest text-zinc-500">Placement Rate</div>
+                    </div>
+                    <div class="border-l-2 border-zinc-800 pl-6">
+                        <div class="font-mono text-3xl font-bold text-white mb-1">₹14L+</div>
+                        <div class="font-label text-[10px] uppercase tracking-widest text-zinc-500">Avg Base Salary</div>
+                    </div>
+                    <div class="col-span-2 mt-4">
+                        <div class="font-label text-[10px] uppercase tracking-widest text-zinc-600 mb-6">ALUMNI DEPLOYED AT</div>
+                        <div class="flex flex-wrap gap-8 opacity-40 grayscale contrast-125 font-headline font-black text-xl italic italic-text">
+                            <span>GOOGLE</span>
+                            <span>FLIPKART</span>
+                            <span>STRIPE</span>
+                            <span>OPENAI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full flex flex-col items-center gap-8 border-t border-zinc-900/30 bg-[#0E0E0E] py-20 font-mono text-[10px] tracking-widest text-zinc-500 uppercase">
+        <div class="text-orange-500 font-bold text-xl">FLAMES_2026</div>
+        <div class="flex gap-12">
+            <a class="text-zinc-600 hover:text-white transition-colors" href="#">Manifesto</a>
+            <a class="text-zinc-600 hover:text-white transition-colors" href="#">Privacy Protocol</a>
+        </div>
+        <div>© 2026 // ENGINEERED FOR AUTHORITY</div>
+    </footer>
+
+    <!-- Sticky Enrollment Bar -->
+    <div class="fixed bottom-0 left-0 w-full z-[100] p-2 md:p-6 pb-2 pointer-events-none">
+        <div class="max-w-6xl mx-auto bg-[#141313]/90 backdrop-blur-2xl border border-white/5 rounded-xl md:rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between shadow-[0_-20px_60px_rgba(0,0,0,0.5)] pointer-events-auto">
+            <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8 mb-4 md:mb-0 w-full md:w-auto">
+                <div class="hidden lg:flex flex-col">
+                    <span class="font-label text-[8px] uppercase tracking-widest text-zinc-500 mb-1">Course Protocol</span>
+                    <span class="font-headline font-bold text-white uppercase text-sm tracking-tight" id="sticky-title">Course Title</span>
+                </div>
+                <div class="flex gap-3">
+                    <div class="flex flex-col items-center bg-surface-container-highest px-3 py-1 rounded-sm border border-white/5">
+                        <span class="font-mono text-lg font-bold text-orange-500" id="sticky-days">03</span>
+                        <span class="font-label text-[7px] text-zinc-500 font-bold uppercase">DAYS</span>
+                    </div>
+                    <div class="flex flex-col items-center bg-surface-container-highest px-3 py-1 rounded-sm border border-white/5">
+                        <span class="font-mono text-lg font-bold text-orange-500" id="sticky-hours">14</span>
+                        <span class="font-label text-[7px] text-zinc-500 font-bold uppercase">HRS</span>
+                    </div>
+                    <div class="flex flex-col items-center bg-surface-container-highest px-3 py-1 rounded-sm border border-white/5">
+                        <span class="font-mono text-lg font-bold text-orange-500" id="sticky-mins">52</span>
+                        <span class="font-label text-[7px] text-zinc-500 font-bold uppercase">MIN</span>
+                    </div>
+                </div>
+                <div class="h-10 w-px bg-zinc-800 hidden md:block"></div>
+                <div class="flex flex-col items-center md:items-start">
+                    <span class="font-mono text-xl text-white font-black tracking-tighter" id="sticky-price">$1,299</span>
+                    <span class="font-label text-[8px] uppercase tracking-widest text-zinc-500 font-bold">Final Early-Bird</span>
+                </div>
+            </div>
+            <button id="sticky-enroll-btn" class="w-full md:w-auto bg-primary-container px-12 py-4 rounded-sm font-headline font-black text-black tracking-[0.2em] uppercase hover:scale-105 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,107,0,0.2)] text-xs">
+                JOIN COHORT
+            </button>
+        </div>
+    </div>
+
+    <script src="course-data.js"></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const trackId = urlParams.get('id');
+            const data = courseData[trackId];
+
+            if (!data) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Update Hero
+            document.getElementById('hero-title').innerText = data.title;
+            document.getElementById('hero-subtitle').innerText = data.subtitle;
+            document.getElementById('duration-protocol').innerText = data.duration;
+            document.getElementById('hero-image').src = data.heroImage;
+
+            // Update Certificate & Sticky
+            document.getElementById('cert-desc').innerText = `Has successfully completed the ${data.certTitle} deployment protocol with honors.`;
+            document.getElementById('sticky-title').innerText = data.title;
+            document.getElementById('sticky-price').innerText = data.price;
+
+            // Link Enroll Buttons
+            const enrollUrl = `checkout.html?id=${trackId}`;
+            document.getElementById('hero-enroll-btn').addEventListener('click', () => window.location.href = enrollUrl);
+            document.getElementById('sticky-enroll-btn').addEventListener('click', () => window.location.href = enrollUrl);
+
+            // Update Value Props
+            const propsContainer = document.getElementById('value-props');
+            data.valueProps.forEach((prop, i) => {
+                const div = document.createElement('div');
+                div.className = 'p-10 bg-surface border-l-4 border-orange-600 hover:bg-surface-container-high transition-colors animate-on-scroll-card';
+                div.innerHTML = `
+                    <span class="material-symbols-outlined text-4xl text-orange-500 mb-6">${prop.icon}</span>
+                    <h3 class="font-headline text-xl font-bold mb-4 uppercase tracking-tighter text-white">${prop.title}</h3>
+                    <p class="text-zinc-400 leading-relaxed font-body text-sm">${prop.text}</p>
+                `;
+                propsContainer.appendChild(div);
+            });
+
+            // Update Phases
+            const phasesContainer = document.getElementById('phases-container');
+            data.phases.forEach((phase, index) => {
+                const isEven = index % 2 === 1;
+                const div = document.createElement('div');
+                div.className = 'relative grid md:grid-cols-2 gap-8 md:gap-32 items-center phase-item';
+                div.innerHTML = `
+                    <div class="${isEven ? 'md:order-2 md:pl-16' : 'md:text-right md:pr-16'} phase-content">
+                        <div class="inline-block px-4 py-1 bg-orange-500/10 border border-orange-500/30 rounded-full mb-6">
+                            <span class="font-mono text-orange-500 text-[10px] tracking-widest uppercase">Phase_${phase.id} // Protocol</span>
+                        </div>
+                        <h3 class="font-headline text-4xl font-black text-white mb-6 uppercase tracking-tighter leading-none">${phase.title}</h3>
+                        <p class="text-zinc-500 font-body max-w-sm ${isEven ? '' : 'md:ml-auto'} text-sm leading-relaxed">${phase.text}</p>
+                    </div>
+                    <div class="relative group phase-card ${isEven ? 'md:order-1' : ''}">
+                        <!-- Point of alignment -->
+                        <div class="absolute ${isEven ? '-right-[11px]' : '-left-[11px]'} top-1/2 -translate-y-1/2 w-[22px] h-[22px] bg-black border-2 border-orange-500 rounded-full z-10 hidden md:block shadow-[0_0_15px_rgba(255,107,0,0.6)]">
+                            <div class="absolute inset-1 bg-orange-500 rounded-full animate-pulse"></div>
+                        </div>
+                        <div class="bg-surface-container-low/50 backdrop-blur-xl border border-white/10 p-10 hover:border-orange-500/30 transition-all duration-500 group-hover:bg-surface-container-low rounded-sm">
+                            <span class="font-mono text-orange-600 text-[10px] block mb-6 tracking-[0.3em] font-bold">${phase.weeks}</span>
+                            <ul class="space-y-5 font-mono text-[11px] text-zinc-400 uppercase tracking-widest">
+                                ${phase.points.map(point => `
+                                    <li class="flex items-center gap-4">
+                                        <span class="material-symbols-outlined text-orange-500 text-xs" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+                                        ${point}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                phasesContainer.appendChild(div);
+            });
+
+            // Update Final Objective
+            document.getElementById('final-week').innerText = `FINAL_OBJECTIVE // ${data.finalObjective.week}`;
+            document.getElementById('final-title').innerText = data.finalObjective.title;
+            document.getElementById('final-text').innerText = data.finalObjective.text;
+
+            // --- Countdown Logic ---
+            function updateStickyCountdown() {
+                const targetDate = new Date('July 15, 2026 00:00:00').getTime();
+                const now = new Date().getTime();
+                const diff = targetDate - now;
+
+                if (diff <= 0) return;
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+                document.getElementById('sticky-days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('sticky-hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('sticky-mins').textContent = mins.toString().padStart(2, '0');
+            }
+            setInterval(updateStickyCountdown, 60000);
+            updateStickyCountdown();
+
+            // --- Scroll Animations ---
+            gsap.from(".animate-fade-in", { opacity: 0, y: 30, duration: 1, ease: "power3.out" });
+            
+            document.querySelectorAll(".animate-on-scroll").forEach(el => {
+                gsap.from(el, {
+                    scrollTrigger: { trigger: el, start: "top 85%" },
+                    opacity: 0, y: 40, duration: 1, ease: "power3.out"
+                });
+            });
+
+            // --- MISSION CABLE ANIMATION ---
+            // Animate the central line filler as we scroll through the entire phases section
+            gsap.to("#mission-cable-filler", {
+                scrollTrigger: {
+                    trigger: "#phases-container",
+                    start: "top 60%", // Start early for better feel
+                    end: "bottom 30%", // End before final objective
+                    scrub: 1.5,
+                },
+                height: "100%",
+                ease: "none"
+            });
+
+            // --- PHASE REVEAL ANIMATIONS ---
+            document.querySelectorAll(".phase-item").forEach((el, index) => {
+                const isEven = index % 2 === 1;
+                const contentSide = el.querySelector(".phase-content");
+                const cardSide = el.querySelector(".phase-card");
+                const anchor = el.querySelector(".w-\\[22px\\]");
+
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 65%",
+                        toggleActions: "play none none reverse"
+                    }
+                });
+
+                tl.from(anchor, { scale: 0, duration: 0.5, ease: "back.out(2)" })
+                  .from(contentSide, { x: isEven ? 50 : -50, opacity: 0, duration: 0.8, ease: "power3.out" }, "-=0.3")
+                  .from(cardSide, { x: isEven ? -50 : 50, opacity: 0, duration: 0.8, ease: "power3.out" }, "-=0.6");
+            });
+
+            // Final Objective Reveal (Special case)
+            gsap.from(".animate-on-scroll-final", {
+                scrollTrigger: {
+                    trigger: ".animate-on-scroll-final",
+                    start: "top 80%",
+                },
+                opacity: 0, scale: 0.95, y: 50, duration: 1.2, ease: "power4.out"
+            });
+        });
+    </script>
+</body>
+</html>
